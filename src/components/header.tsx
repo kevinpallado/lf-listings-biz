@@ -1,24 +1,20 @@
 import Image from 'next/image';
-import Link from 'next/link'
-import Logo from '@/public/logo.svg';
+
+import Logo from '@/public/londonfoster-logo-dark.png';
 
 export default function Header() {
     return (
-        <header className="absolute top-4 left-0 right-0 z-20 w-full sm:flex justify-between items-center py-4 pr-4 pl-6 sm:pl-10">
-            <div className='flex sm:items-center sm:justify-start text-left sm:max-w-[175px] h-[40px] overflow-hidden border-0 outline-0 mb-2 sm:mb-0'>
-                <Image
-                    priority
-                    src={Logo}
-                    alt="Follow us on Twitter"
-                    className='max-h-full'
-                />
+        <header className="border-rule border-b">
+            <div className="shell flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
+                <a href="https://londonfoster.com/" className="block w-32 sm:w-36" aria-label="London Foster Realty home">
+                    <Image preload src={Logo} alt="London Foster Realty" className="h-auto w-full" />
+                </a>
+                <a
+                    href="https://londonfoster.com/"
+                    className="text-meta text-ink-soft hover:text-ink font-medium underline-offset-4 hover:underline">
+                    londonfoster.com
+                </a>
             </div>
-            <nav className="flex items-center justify-center sm:justify-end text-white">
-                <Link className="text-xs sm:text-sm font-semibold transition-colors hover:text-white py-2 px-2 sm:px-4" href="/">Home</Link>
-                <Link className="text-xs sm:text-sm font-semibold transition-colors hover:text-white py-2 px-2 sm:px-4" href="/">About Us</Link>
-                <Link className="text-xs sm:text-sm font-semibold transition-colors hover:text-white py-2 px-2 sm:px-4" href="/property">Property</Link>
-                <Link className="text-xs sm:text-sm font-semibold transition-colors hover:text-white py-2 px-2 sm:px-4" href="/">Blog</Link>
-            </nav>
         </header>
-    )
+    );
 }

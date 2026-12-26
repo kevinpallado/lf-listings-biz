@@ -1,23 +1,19 @@
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Schibsted_Grotesk } from 'next/font/google';
 
-import { Inter } from "next/font/google";
-import type { Metadata } from "next";
+import './globals.css';
 
-const inter = Inter({ subsets: ["latin"] });
+const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
 
 export const metadata: Metadata = {
-    title: "Listings | LondonFoster",
-    description: "Listings by LondonFoster Inc. Agents",
+    title: 'Listings | LondonFoster',
+    description: 'Listings by LondonFoster Inc. Agents'
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en">
-            <body className={inter.className} suppressHydrationWarning={true}>{children}</body>
+        <html lang="en" className={schibsted.variable}>
+            <body suppressHydrationWarning>{children}</body>
         </html>
     );
 }
