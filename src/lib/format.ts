@@ -39,19 +39,7 @@ export function formatList(value: Value): string | null {
         .join(', ');
 }
 
-/**
- * Buyer broker compensation as a headline figure plus the raw basis.
- * The back office sends a free-text type ("Percentage", "Flat fee", …) and an amount.
- */
-export function formatCommission(type: Value, amount: Value): { figure: string; basis: string | null } | null {
-    if (!hasValue(type) && !hasValue(amount)) return null;
-    const rawAmount = hasValue(amount) ? String(amount).trim() : '';
-    const rawType = hasValue(type) ? String(type).trim() : null;
-    const isNumeric = /^\d+(\.\d+)?$/.test(rawAmount);
-
-    if (rawAmount && isNumeric && rawType && /percent|%/i.test(rawType)) return { figure: `${rawAmount}%`, basis: rawType };
-    if (rawAmount && isNumeric && rawType && /flat|fixed|fee|dollar|amount/i.test(rawType))
-        return { figure: formatPrice(rawAmount) ?? rawAmount, basis: rawType };
-    if (rawAmount) return { figure: rawAmount, basis: rawType };
-    return { figure: rawType ?? '', basis: null };
+/** The address, or a stand-in when the listing has none. */
+export function formatAddress(value: Value): string {
+    return hasValue(value) ? String(value) : 'Address not available';
 }
