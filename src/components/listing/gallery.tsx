@@ -17,7 +17,7 @@ export default function Gallery({ media, address }: GalleryProps) {
     const touchStartX = useRef<number | null>(null);
     const [index, setIndex] = useState(0);
 
-    const photos = media.filter((item) => item.MediaURL);
+    const photos = media.flatMap((item) => item.MediaURL ?? []);
     const count = photos.length;
 
     const open = useCallback((at: number) => {
@@ -55,7 +55,7 @@ export default function Gallery({ media, address }: GalleryProps) {
                         preload
                         fill
                         sizes="(min-width: 768px) 60vw, 100vw"
-                        src={photos[0].MediaURL}
+                        src={photos[0]}
                         alt={alt(0)}
                         className="object-cover transition-[filter] group-hover:brightness-95"
                     />
@@ -65,14 +65,14 @@ export default function Gallery({ media, address }: GalleryProps) {
                     const at = i + 1;
                     return (
                         <button
-                            key={`${photo.MediaURL}-${at}`}
+                            key={`${photo}-${at}`}
                             type="button"
                             onClick={() => open(at)}
                             className={cn('group relative hidden overflow-hidden md:block', tiles.length === 1 && 'md:row-span-2')}>
                             <Image
                                 fill
                                 sizes="20vw"
-                                src={photo.MediaURL}
+                                src={photo}
                                 alt={alt(at)}
                                 className="object-cover transition-[filter] group-hover:brightness-95"
                             />
@@ -138,7 +138,7 @@ export default function Gallery({ media, address }: GalleryProps) {
                         }}>
                         <Image
                             key={index}
-                            src={photos[index].MediaURL}
+                            src={photos[index]}
                             alt={alt(index)}
                             width={1600}
                             height={1067}

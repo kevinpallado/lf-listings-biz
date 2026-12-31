@@ -1,6 +1,6 @@
 import Footer from '@/components/footer';
 import Header from '@/components/header';
-import { formatDate, formatList, formatNumber, hasValue } from '@/lib/format';
+import { formatAddress, formatDate, formatList, formatNumber, hasValue } from '@/lib/format';
 import type { Property } from '@/types/property';
 
 import CoopPanel from './coop-panel';
@@ -16,6 +16,7 @@ type ListingViewProps = {
 
 export default function ListingView({ data, isOffMarket = false, coopDetailsHref }: ListingViewProps) {
     const showCommission = process.env.SHOW_COMMISSION === 'true';
+    const address = formatAddress(data.UnparsedAddress);
     const listedOn = formatDate(data.OnMarketDate);
 
     const specs = [
@@ -42,7 +43,7 @@ export default function ListingView({ data, isOffMarket = false, coopDetailsHref
         <>
             <Header />
             <main className="shell pt-5 sm:pt-8">
-                <Gallery media={data.Media ?? []} address={data.UnparsedAddress} />
+                <Gallery media={data.Media} address={address} />
 
                 <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:grid-rows-[auto_1fr] lg:gap-x-14 xl:gap-x-20">
                     <header className="lg:col-start-1 lg:row-start-1">
@@ -50,12 +51,12 @@ export default function ListingView({ data, isOffMarket = false, coopDetailsHref
                             {isOffMarket && (
                                 <span className="border-brass text-brass-ink rounded-[3px] border px-2 py-0.5 font-semibold">Off-market</span>
                             )}
-                            {data.ListingId && <span>MLS {data.ListingId}</span>}
+                            {!isOffMarket && data.ListingId && <span>MLS {data.ListingId}</span>}
                             {listedOn && <span>Listed {listedOn}</span>}
                         </div>
 
                         <h1 className="text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-display mt-3 max-w-[24ch]">
-                            {data.UnparsedAddress}
+                            {address}
                         </h1>
 
                         {specs.length > 0 && (

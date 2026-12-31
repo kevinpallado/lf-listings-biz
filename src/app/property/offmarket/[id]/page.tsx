@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import ListingView from '@/components/listing/listing-view';
+import { formatAddress } from '@/lib/format';
 import { getOffMarketListing } from '@/lib/listings';
 
 type Props = { params: Promise<{ id: string }> };
@@ -9,7 +10,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
     const data = await getOffMarketListing(id);
-    return { title: data ? `${data.UnparsedAddress} | LondonFoster` : 'Listing not found | LondonFoster' };
+    return { title: data ? `${formatAddress(data.UnparsedAddress)} | LondonFoster` : 'Listing not found | LondonFoster' };
 }
 
 export default async function Page({ params }: Props) {

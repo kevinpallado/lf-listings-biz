@@ -1,47 +1,50 @@
 export type PropertyMedia = {
-    MediaURL: string;
-    X_MediaStream?: string | null;
+    MediaURL: string | null;
 };
 
+/** A listing from `GET /api/v1/listings/{id}`. MLS and off-market listings have the same keys. */
 export type Property = {
     ListingKey: string;
-    ListingId: string;
-    ListingType?: string;
-    PropertyType?: string;
-    UnparsedAddress: string;
-    ListPrice?: number | string | null;
-    OnMarketDate?: string | null;
-    PublicRemarks?: string | null;
-    YearBuilt?: number | null;
+    ListingId: string | null;
+    MlsStatus: string | null;
+    ListingType: string;
+    PropertyType: string | null;
+    UnparsedAddress: string | null;
+    /** Already formatted, e.g. "$450,000.00". */
+    ListPrice: string | null;
+    /** YYYY-MM-DD */
+    OnMarketDate: string | null;
+    PublicRemarks: string | null;
+    /** Off-market listings send these counts and the year as strings. */
+    YearBuilt: number | string | null;
 
-    BedroomsTotal?: number | null;
-    BathroomsFull?: number | null;
-    BathroomsHalf?: number | null;
-    LivingArea?: number | null;
-    BuildingAreaTotal?: number | null;
-    StoriesTotal?: number | null;
+    BedroomsTotal: number | string | null;
+    BathroomsFull: number | string | null;
+    BathroomsHalf: number | string | null;
+    /** Already formatted, e.g. "1,500". */
+    LivingArea: string | null;
+    BuildingAreaTotal: number | null;
+    StoriesTotal: number | null;
 
-    InteriorFeatures?: string | null;
-    ExteriorFeatures?: string | null;
-    AssociationAmenities?: string | null;
-    ParkingFeatures?: string | null;
-    Cooling?: string | null;
-    Utilities?: string | null;
-    SubdivisionName?: string | null;
+    InteriorFeatures: string | null;
+    ExteriorFeatures: string | null;
+    AssociationAmenities: string | null;
+    ParkingFeatures: string | null;
+    Cooling: string | null;
+    Utilities: string | null;
+    SubdivisionName: string | null;
+    ListOfficeName: string | null;
 
-    CommissionType?: string | null;
-    CommissionAmount?: string | number | null;
-    CompensationAgreementLink?: string | null;
+    /** From the back-office record, so null for an MLS listing that isn't in the back office. */
+    AgentName: string | null;
+    AgentLicenseNumber: string | null;
+    AgentEmail: string | null;
+    AgentContactNumber: string | null;
+    AgentImage: string | null;
+    CommissionType: string | null;
+    /** Null until the agreement is approved. */
+    CompensationAgreementLink: string | null;
+    CompensationAgreementName: string | null;
 
-    BackOfficeAddedBy?: string | null;
-    AgentImage?: string | null;
-    AgentBrokerOffice?: string | null;
-    AgentContactNumber?: string | null;
-    AgentEmail?: string | null;
-    ListAgentFullName?: string | null;
-    ListOfficeName?: string | null;
-    ListAgentPreferredPhone?: string | null;
-    ListAgentEmail?: string | null;
-
-    Media?: PropertyMedia[] | null;
+    Media: PropertyMedia[];
 };

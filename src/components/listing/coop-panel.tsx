@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
-import { formatCommission, formatPrice, hasValue } from '@/lib/format';
+import { formatAddress, formatPrice, hasValue } from '@/lib/format';
 import BrandMark from '@/public/londonfoster-mark-light.png';
 import type { Property } from '@/types/property';
 
@@ -13,14 +13,12 @@ type CoopPanelProps = {
 
 export default function CoopPanel({ data, showCommission, coopDetailsHref }: CoopPanelProps) {
     const price = formatPrice(data.ListPrice);
-    const commission = formatCommission(data.CommissionType, data.CommissionAmount);
 
-    // Back-office entries override the MLS feed's agent fields.
     const agent = {
-        name: data.BackOfficeAddedBy || data.ListAgentFullName,
-        office: data.AgentBrokerOffice || data.ListOfficeName,
-        phone: data.AgentContactNumber || data.ListAgentPreferredPhone,
-        email: data.AgentEmail || data.ListAgentEmail,
+        name: data.AgentName,
+        office: data.ListOfficeName,
+        phone: data.AgentContactNumber,
+        email: data.AgentEmail,
         image: data.AgentImage
     };
 
@@ -40,16 +38,9 @@ export default function CoopPanel({ data, showCommission, coopDetailsHref }: Coo
                     {showCommission && (
                         <div>
                             <dt className="text-meta text-ink-soft">Buyer broker compensation</dt>
-                            {commission ? (
-                                <dd className="mt-1">
-                                    <span className="text-figure text-brass-ink font-semibold tracking-tight">
-                                        {commission.figure}
-                                    </span>
-                                    {commission.basis && <span className="text-meta text-ink-soft ml-2">{commission.basis}</span>}
-                                </dd>
-                            ) : (
-                                <dd className="text-body mt-1">Not provided. Contact the listing agent.</dd>
-                            )}
+                            <dd className="text-body mt-1">
+                                {hasValue(data.CommissionType) ? data.CommissionType : 'Not provided. Contact the listing agent.'}
+                            </dd>
                         </div>
                     )}
                 </dl>
@@ -103,6 +94,8 @@ export default function CoopPanel({ data, showCommission, coopDetailsHref }: Coo
                     </div>
                 </div>
 
+                {!agent.phone && !agent.email && <p className="text-body mt-4">Contact the office for details.</p>}
+
                 {(agent.phone || agent.email) && (
                     <div className="mt-5 grid grid-cols-1 gap-2">
                         {agent.phone && (
@@ -112,7 +105,7 @@ export default function CoopPanel({ data, showCommission, coopDetailsHref }: Coo
                         )}
                         {agent.email && (
                             <Button asChild variant="outline" className="min-w-0">
-                                <a href={`mailto:${agent.email}?subject=${encodeURIComponent(data.UnparsedAddress)}`}>
+                                <a href={`mailto:${agent.email}?subject=${encodeURIComponent(formatAddress(data.UnparsedAddress))}`}>
                                     <span className="truncate">Email {agent.email.toLowerCase()}</span>
                                 </a>
                             </Button>
